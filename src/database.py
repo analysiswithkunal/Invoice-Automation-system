@@ -115,13 +115,16 @@ def delete_invoice(invoice_id):
 def dashboard_summary():
     conn = create_connection()
     cursor = conn.cursor()
-    cursor.execute(
-        "SELECT count(*) FROM invoices"
-    )
-    total_invoice = cursor.fetchall()[0]
-    cursor.execute(
-        "SELECT SUM(total) From invoices"
-    )
-    total_amount = cursor.fetchall()[0]
+
+    cursor.execute("SELECT COUNT(*) FROM invoices")
+    total_invoice = cursor.fetchone()[0]
+
+    cursor.execute("SELECT SUM(total) FROM invoices")
+    total_amount = cursor.fetchone()[0]
+
     conn.close()
+
+    if total_amount is None:
+        total_amount = 0
+
     return total_invoice, total_amount
